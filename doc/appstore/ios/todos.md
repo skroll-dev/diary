@@ -97,7 +97,8 @@ Ask a lawyer if unsure, especially about the points below.
 ## 5. App Store Connect
 
 - [ ] **App Privacy:** tracking = **No**. If the old answers declared tracking, remove it.
-  Declare, all linked to the user, none used for tracking, purpose App Functionality:
+  Declare, none used for tracking, purpose App Functionality only. All are linked to the user except Crash Data: the app never attaches the user ID to crash reports, so Crash Data is "not linked".
+  **Never choose "Data Not Collected"**: the app does collect these types, it just doesn't track with them.
 
   | Category | Type |
   |---|---|
@@ -111,39 +112,50 @@ Ask a lawyer if unsure, especially about the points below.
 - [ ] **Description:** paste the updated privacy paragraph from `meta_de.md` and `meta_en.md`. It now names Google.
 - [ ] **Screenshots:** check that none shows the old trust line "Your data stays in the EU." on the sign-in sheet.
 - [ ] **Sign-in details:** user `review@tester.com`. The password field needs a value; use `tester`.
-- [ ] **Review Notes:** paste this:
-
-  ```text
-  Recording needs speech: tap the mic, say at least one full sentence in English or German, then tap again to stop. If you can't speak, long-press the mic to type an entry instead.
-
-  The first time, the app asks for permission to send content to Google for AI processing. Tap Agree. You can withdraw this in Settings > Privacy.
-
-  To test sign-in: tap Done on an entry, enter review@tester.com, tap Send link. Sign-in completes immediately and no email is sent. Sign in with Apple and Google are on the same screen.
-  ```
+- [ ] **Review Notes:** paste the test steps from section 6 (the part from "HOW TO TEST").
 
 ## 6. Reply to App Review
 
-Select the new build, submit it, and paste this into the App Store Connect message. It's accurate for the current code; re-read it if anything changes before you send it.
+- [x] Build 41 submitted with the reply below; status "Waiting for Review" since 2026-11-15.
+- [x] 2026-11-27: rejected only under 5.1.2(i), because the privacy label still declared User ID as used for tracking. The label was corrected (no tracking) and build 41 resubmitted on 2026-11-28 with a short reply; status "Waiting for Review".
+
+Select build **41** (not 40), submit, and paste this into the App Store Connect message. Also paste the "HOW TO TEST" part into the Review Notes.
 
 ```text
 Hello,
 
-Thank you for your review. Here are the answers to both items.
+Thank you for your review. We have uploaded a new build, version 0.4.32 (41), which addresses both items. Below are our answers, followed by steps to test them in this build.
 
 Guideline 4.8 - Login Services
-This version adds Sign in with Apple on the sign-in screen, next to Google and email sign-in. It is available wherever the app offers Google sign-in on iOS.
+This version adds Sign in with Apple to the sign-in screen, next to Google and email sign-in. It offers the same functionality as Google sign-in, collects only name and email address, lets users hide their email address, and is not used for advertising.
 
 Guideline 2.1 - Information Needed
 Yes, the app uses third-party services for its AI features. All of them are Google Cloud services used through our own Google Cloud account:
-
 - Google Cloud Speech-to-Text (Chirp 3) transcribes voice recordings, in Google's EU multi-region.
-- Gemini 2.5 Flash on Google Vertex AI (Frankfurt, europe-west3) cleans up the transcript and generates the structured diary entry.
+- Gemini 2.5 Flash on Google Vertex AI (Frankfurt, europe-west3) cleans up the transcript and writes the structured diary entry.
+Audio is processed in memory and is not stored. Google does not use this data to train its models. Before any content is sent, the app explains what is sent, that it goes to Google and where it is processed, and asks for the user's explicit permission. Users can withdraw this permission at any time.
 
-Audio is processed in memory and is not stored by us.
+HOW TO TEST
 
-Before any user content is sent, the app shows what is sent, that it goes to Google, and where it is processed, and asks for the user's explicit permission. Users can withdraw that permission at any time in Settings > Privacy, and the privacy policy is linked from both places.
+1. AI disclosure and consent (Guideline 2.1)
+- Launch the app and tap the microphone button.
+- The sheet "How your diary is written" appears before anything is recorded. It names Google Cloud Speech-to-Text and Gemini on Google Vertex AI and links to the privacy policy.
+- "Not now" closes the sheet without recording. Tap the microphone again and choose "Agree".
 
-Sign-in details and testing steps are in the App Review Notes.
+2. Create a diary entry
+- Tap the microphone, speak at least one full sentence in English or German, and tap again to stop.
+- If you cannot speak, long-press the microphone to type an entry instead.
+- The app shows the generated diary entry.
+
+3. Sign in with Apple (Guideline 4.8)
+- On the entry screen, tap "Done". The "Save entry" sheet offers "Continue with Google", "Continue with Apple" and email sign-in.
+- Tap "Continue with Apple". You can choose "Hide My Email". After signing in, the entry is kept and linked to the new account.
+- Alternatively, to use our test account: enter review@tester.com in the email field and tap "Send link". Sign-in completes immediately and no email is sent.
+
+4. Withdrawing consent and deleting the account
+- Tap the profile icon, then the gear icon to open Settings.
+- Under "Privacy", "AI processing by Google" shows the current permission and offers "Withdraw", along with links to the privacy policy and terms.
+- Under "Danger zone", "Permanently delete all data" deletes the account and all data after typing DELETE. For an account created with Sign in with Apple, the app asks Apple to confirm and revokes the Apple sign-in.
 
 Best regards
 ```
